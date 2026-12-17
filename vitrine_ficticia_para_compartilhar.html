@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine fictícia de luxo | Demonstração</title>
+<style>
+:root{--ink:#171717;--muted:#777;--line:#e8e5e0;--paper:#fff;--soft:#f7f6f3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{border-bottom:1px solid var(--line);padding:18px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font: bold 22px Georgia,serif;letter-spacing:3px}.demo{font-size:11px;letter-spacing:1.2px;color:#765d37;border:1px solid #d8c9ad;padding:5px 9px}
+nav{display:flex;gap:22px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#555}
+.hero{padding:54px 5vw 38px;text-align:center;background:var(--soft)}
+.kicker{font-size:11px;letter-spacing:3px;color:#777;text-transform:uppercase}
+h1{font:normal clamp(30px,5vw,54px)/1.12 Georgia,serif;margin:14px 0}
+.hero p{color:#666;margin:0 auto 20px;max-width:520px}
+.sale{font-size:13px;letter-spacing:2px;margin:18px 0 0}.sale strong{font-size:25px;color:#222}
+main{max-width:1120px;margin:auto;padding:38px 5vw 60px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.toolbar h2{font:normal 25px Georgia,serif;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.product{border:1px solid var(--line);padding:12px;background:#fff}
+.art{height:220px;background:linear-gradient(145deg,#eeece7,#d8d3ca);display:grid;place-items:center;position:relative;overflow:hidden}
+.art:before{content:"";width:112px;height:86px;border:2px solid #3a3936;border-radius:12px 12px 18px 18px;background:linear-gradient(135deg,#77736c,#282725);box-shadow:0 12px 22px #0002}
+.art:after{content:"";position:absolute;width:50px;height:38px;border:2px solid #49453f;border-bottom:0;border-radius:30px 30px 0 0;top:65px}
+.art.shoe:before{width:145px;height:48px;border-radius:60% 15% 20% 25%;transform:rotate(-8deg)}
+.art.wallet:before{width:115px;height:75px;border-radius:8px}
+.name{font:19px Georgia,serif;margin:13px 0 3px}.desc{font-size:12px;color:var(--muted);margin:0 0 10px}
+.price{display:flex;align-items:center;gap:9px;margin-bottom:12px}.now{font-weight:bold;font-size:17px}.was{color:#999;text-decoration:line-through;font-size:13px}
+button{border:1px solid #222;background:#222;color:white;padding:11px 14px;cursor:pointer;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+button:hover{background:#444}.add{width:100%}
+.cart{background:var(--soft);padding:18px;margin-top:34px;border:1px solid var(--line)}
+.cart h3{font:21px Georgia,serif;margin:0 0 12px}.cartline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.total{display:flex;justify-content:space-between;font-weight:bold;padding:14px 0}
+.checkout{width:100%;max-width:320px}
+footer{text-align:center;color:#888;font-size:11px;padding:25px;border-top:1px solid var(--line)}
+.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff;max-width:420px;width:100%;padding:28px;text-align:center}
+.modal h2{font:26px Georgia,serif}.modal p{color:#666}.modal button{margin-top:12px}
+@media(max-width:700px){nav{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.art{height:160px}.product{padding:8px}.toolbar{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.art{height:135px}}
+</style>
+</head>
+<body>
+<header><div class="brand">MAISON ÉTOILE</div><nav><span>Novidades</span><span>Bolsas</span><span>Acessórios</span></nav><span class="demo">DEMONSTRAÇÃO</span></header>
+<section class="hero"><div class="kicker">Seleção especial</div><h1>Elegância em cada detalhe</h1><p>Explore uma vitrine conceitual de peças sofisticadas e descubra a sua favorita.</p><div class="sale">OFERTA DE DEMONSTRAÇÃO <strong>80% OFF</strong></div></section>
+<main>
+<div class="toolbar"><h2>Peças em destaque</h2><span id="count">0 itens no carrinho</span></div>
+<div class="grid" id="products"></div>
+<section class="cart"><h3>Sua seleção</h3><div id="cartitems"><p style="color:#777;font-size:13px">Adicione uma peça para começar.</p></div><div class="total"><span>Total demonstrativo</span><span id="total">R$ 0,00</span></div><button class="checkout" onclick="checkout()">Continuar (demonstração)</button></section>
+</main>
+<footer>Vitrine demonstrativa independente. Não é uma loja oficial; produtos e preços são fictícios.</footer>
+<div class="overlay" id="overlay"><div class="modal" style="background:#000;color:#fff;min-height:65vh;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="color:#aaa;letter-spacing:2px"> </p><button onclick="closeModal()" style="background:#fff;color:#000;border-color:#fff">SAIR / VOLTAR</button></div></div>
+<script>
+const products=[
+{name:"Bolsa estruturada",desc:"Silhueta clássica · peça conceitual",price:189.90,old:949.50,kind:"bag"},
+{name:"Bolsa mini",desc:"Design compacto · peça conceitual",price:129.90,old:649.50,kind:"bag"},
+{name:"Mocassim urbano",desc:"Acabamento elegante · peça conceitual",price:159.90,old:799.50,kind:"shoe"},
+{name:"Carteira clássica",desc:"Essencial sofisticado · peça conceitual",price:59.90,old:299.50,kind:"wallet"},
+{name:"Bolsa de mão",desc:"Formato atemporal · peça conceitual",price:219.90,old:1099.50,kind:"bag"},
+{name:"Porta-cartões",desc:"Minimalista · peça conceitual",price:39.90,old:199.50,kind:"wallet"}
+];
+let cart=[];
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+document.getElementById("products").innerHTML=products.map((p,i)=>`<article class="product"><div class="art ${p.kind}"></div><div class="name">${p.name}</div><p class="desc">${p.desc}</p><div class="price"><span class="now">${money(p.price)}</span><span class="was">${money(p.old)}</span></div><button class="add" onclick="add(${i})">Adicionar à seleção</button></article>`).join("");
+function add(i){cart.push(i);renderCart()}
+function renderCart(){document.getElementById("count").textContent=cart.length+" itens no carrinho";document.getElementById("cartitems").innerHTML=cart.length?cart.map((i,n)=>`<div class="cartline"><span>${products[i].name}</span><span>${money(products[i].price)} <button style="padding:3px 7px;margin-left:5px" onclick="removeItem(${n})">×</button></span></div>`).join(""):'<p style="color:#777;font-size:13px">Adicione uma peça para começar.</p>';document.getElementById("total").textContent=money(cart.reduce((s,i)=>s+products[i].price,0))}
+function removeItem(n){cart.splice(n,1);renderCart()}
+function checkout(){document.getElementById("overlay").style.display="flex"}
+function closeModal(){document.getElementById("overlay").style.display="none"}
+</script>
+</body></html>
